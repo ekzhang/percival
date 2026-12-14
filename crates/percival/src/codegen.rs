@@ -402,7 +402,7 @@ while ({first_iter} || !({no_updates})) {{
                 ctx.get(&VarId::Update(name.into()))
                     .expect("could not find name in main loop no_updates")
             ))
-            .collect::<Box<_>>()
+            .collect::<Vec<_>>()
             .join("")
             + "true",
         updates = updates,
@@ -483,7 +483,7 @@ fn cmp_rules(ctx: &Context, prog: &Program) -> Result<String> {
         .rules
         .iter()
         .map(|rule| cmp_rule(ctx, rule))
-        .collect::<Result<Box<_>>>()?
+        .collect::<Result<Vec<_>>>()?
         .join("\n"))
 }
 
@@ -512,7 +512,7 @@ fn cmp_rule(ctx: &Context, rule: &Rule) -> Result<String> {
         let variants = fact_positions
             .into_iter()
             .map(|update_position| cmp_rule_incremental(ctx, rule, Some(update_position)))
-            .collect::<Result<Box<_>>>()?;
+            .collect::<Result<Vec<_>>>()?;
         Ok(variants.join("\n"))
     }
 }
@@ -721,7 +721,7 @@ fn cmp_set_update_to_new(ctx: &Context) -> Result<String> {
                 ctx.get(&VarId::New(name.clone()))?,
             ))
         })
-        .collect::<Result<Box<_>>>()?;
+        .collect::<Result<Vec<_>>>()?;
     Ok(setters.join("\n"))
 }
 
@@ -745,6 +745,6 @@ fn cmp_object<T: Copy + Display, U: Display>(
     let fields = fields
         .into_iter()
         .map(|field| value_fn(field).map(|value| format!("{}: {}", field, value)))
-        .collect::<Result<Box<_>>>()?;
+        .collect::<Result<Vec<_>>>()?;
     Ok(format!("{{{}}}", fields.join(", ")))
 }
